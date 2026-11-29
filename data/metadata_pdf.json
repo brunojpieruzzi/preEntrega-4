@@ -1,0 +1,6 @@
+{
+  "guia_recuperacion.pdf": {
+    "categoria": "recuperacion",
+    "tags": ["BM25", "embeddings", "RRF", "Pinecone"]
+  }
+}

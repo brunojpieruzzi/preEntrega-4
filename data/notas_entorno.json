@@ -1,0 +1,16 @@
+[
+  {
+    "documento_id": "venv_dependencias",
+    "titulo": "Entornos virtuales y dependencias",
+    "categoria": "entorno",
+    "tags": ["venv", "pip", "uv", "pyproject"],
+    "contenido": "Un entorno virtual aísla las dependencias de un proyecto para que no choquen con las de otros. Se crea con `python -m venv .venv` y se activa en Windows con `.venv\\Scripts\\Activate.ps1`; en Linux y macOS con `source .venv/bin/activate`.\n\nUna vez activo, `pip install` instala dentro del entorno. El archivo `requirements.txt` enumera paquetes y restricciones de versión, y se aplica con `pip install -r requirements.txt`. El comando `pip freeze` muestra las versiones exactas instaladas, útil para reproducir un entorno.\n\nEl estándar actual para describir un proyecto es `pyproject.toml`. La sección `[project]` declara el nombre, la versión, `requires-python` y la lista `dependencies`; los grupos opcionales van en `[project.optional-dependencies]`. Con `pip install -e \".[dev]\"` se instala el proyecto en modo editable junto con las herramientas de desarrollo.\n\n`uv` es una alternativa muy rápida: `uv venv` crea el entorno, `uv pip install` instala paquetes y `uv lock` genera un archivo de bloqueo con versiones fijadas. La carpeta `.venv` nunca se sube al repositorio."
+  },
+  {
+    "documento_id": "secretos_dotenv",
+    "titulo": "Secretos y archivos .env",
+    "categoria": "seguridad",
+    "tags": ["dotenv", "API key", "variables de entorno"],
+    "contenido": "Las claves de API y las contraseñas no deben escribirse en el código fuente. Lo habitual es leerlas de variables de entorno con `os.getenv`.\n\nEn desarrollo local, la biblioteca `python-dotenv` carga un archivo `.env` mediante `load_dotenv()`. Por defecto no sobrescribe variables que ya existen en el entorno; para hacerlo se pasa `override=True`.\n\nEl archivo `.env` debe figurar en `.gitignore`. Se versiona en su lugar un `.env.example` con los nombres de las variables y valores ficticios, de modo que quien clone el repositorio sepa qué completar.\n\nSi una clave se publica por error, borrarla en un commit posterior no alcanza porque queda en el historial: hay que revocarla y generar una nueva en el proveedor. Cada entorno debería usar claves distintas y con los permisos mínimos necesarios."
+  }
+]

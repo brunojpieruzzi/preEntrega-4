@@ -1,0 +1,22 @@
+[
+  {
+    "pregunta": "¿Qué diferencia hay entre ConnectTimeout, ReadTimeout y PoolTimeout?",
+    "documento_id_esperado": "httpx_timeouts"
+  },
+  {
+    "pregunta": "¿Cómo convierto un modelo en diccionario omitiendo los campos que el usuario no envió?",
+    "documento_id_esperado": "pydantic_serializacion"
+  },
+  {
+    "pregunta": "¿Cómo comparto la preparación de datos entre varios archivos de pruebas sin importarla?",
+    "documento_id_esperado": "pytest_fixtures"
+  },
+  {
+    "pregunta": "Si una operación concurrente falla, ¿cómo hago para que las demás se cancelen solas?",
+    "documento_id_esperado": "asyncio_tareas"
+  },
+  {
+    "pregunta": "¿Por qué cada mensaje de mis registros aparece dos veces en la consola?",
+    "documento_id_esperado": "logging_configuracion"
+  }
+]
